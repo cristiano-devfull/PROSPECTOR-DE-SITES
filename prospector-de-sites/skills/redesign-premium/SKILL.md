@@ -67,3 +67,36 @@ A página pronta deve parecer feita por um estúdio de design — teste honesto:
 ## Editor visual e comparador
 
 A camada de edição visual (para gerar `[slug]-editor.html`) está em `references/editor-visual.md` — injetar o script exatamente como documentado lá. O comparador antes/depois está em `references/comparador-template.html` — substituir `__CLIENTES__` pelo array JSON e salvar como `comparar.html` na raiz da pasta conectada (mesclando com clientes existentes).
+
+## 🚀 Guia de Estilo & Componentes Modernos (Upgrade Visual)
+
+Para garantir visual de agência/estúdio de alta gama:
+
+### 1. Sistema de Variáveis CSS (Design Tokens Obrigatório no `<head>`)
+```css
+:root {
+  --primary: #1A365D;       /* Cor da marca refinada */
+  --primary-rgb: 26, 54, 93;
+  --accent: #25D366;        /* CTA / WhatsApp com contraste */
+  --accent-hover: #1EBE5D;
+  --bg-main: #FAFAF9;       /* Neutro quente de fundo (warm neutral) */
+  --surface: #FFFFFF;       /* Cards e containers */
+  --surface-subtle: #F5F5F4;
+  --text-main: #1C1917;     /* Nunca preto puro #000 */
+  --text-muted: #78716C;
+  --border: rgba(0, 0, 0, 0.08);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 20px -2px rgba(0,0,0,0.06);
+  --shadow-lg: 0 12px 32px -4px rgba(0,0,0,0.1);
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+}
+```
+
+### 2. Layouts Modernos Recomendados
+- **Hero Split Assimétrico**: 55% texto + badge de credibilidade + CTA duplo ("Agendar via WhatsApp" + "Conhecer Tratamentos") e 45% com card da foto do profissional com efeito flutuante (badge de "Nota 5.0 no Google" sobreposta ao canto da imagem).
+- **Seção de Serviços em Bento Grid**: Em vez de cartões idênticos repetitivos, use grade assimétrica (o serviço principal ocupa 2 colunas com imagem de fundo sutil, os outros ocupam 1 coluna cada).
+- **Prova Social com Avatares e Chips**: Depoimentos reais do Google Maps em cartões com estrelas douradas, data e chip "Verificado no Google Maps".
+- **Sticky Header Minimalista**: Barra superior translúcida com `backdrop-filter: blur(12px); background: rgba(255,255,255,0.85);` e botão de contato rápido sempre visível no desktop.
+- **Micro-interações**: `transition: transform 0.2s ease, box-shadow 0.2s ease;` nos cards (`:hover { transform: translateY(-3px); }`).
