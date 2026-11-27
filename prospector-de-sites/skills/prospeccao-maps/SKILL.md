@@ -7,7 +7,7 @@ description: Esta skill deve ser usada ao prospectar clientes no Google Maps —
 
 Encontrar o cliente ouro: negócio que JÁ fatura bem (nota alta, muitas avaliações) mas perde clientes por causa de um site fraco. Não se cria demanda — conserta-se onde o dinheiro está escapando.
 
-## Fluxo (via Claude in Chrome)
+## Fluxo (via subagente browser ou Playwright)
 
 1. Abrir `https://www.google.com/maps` e buscar `[nicho] em [cidade]`.
 2. Percorrer os resultados um a um, em ordem. Para cada estabelecimento:

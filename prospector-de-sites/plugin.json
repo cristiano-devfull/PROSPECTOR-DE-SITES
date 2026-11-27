@@ -1,0 +1,14 @@
+{
+  "name": "prospector-de-sites",
+  "displayName": "Prospector de Sites + GMB",
+  "version": "2.5.0",
+  "description": "Ciclo completo de prospecção, redesign e venda de sites e GMB para pequenos negócios. Deploy via rsync/SSH na VPS Oracle, CRM local SQLite e envio de propostas.",
+  "author": {
+    "name": "Cristiano Araujo"
+  },
+  "suggestedPrompts": [
+    "Configurar o prospector de sites e VPS",
+    "Prospectar nutricionistas em Fortaleza",
+    "Publicar sites pendentes na VPS"
+  ]
+}
