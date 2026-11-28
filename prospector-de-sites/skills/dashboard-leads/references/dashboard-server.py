@@ -6,7 +6,10 @@ Abre em http://localhost:8765 — edições, exclusões e drag&drop salvam no pr
 import json, sqlite3, os, sys, webbrowser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
-PASTA = os.path.dirname(os.path.abspath(__file__))
+if os.path.exists(os.path.join(os.getcwd(), 'prospector-config.json')):
+    PASTA = os.getcwd()
+else:
+    PASTA = os.path.dirname(os.path.abspath(__file__))
 os.chdir(PASTA)
 DB = os.path.join(PASTA, 'prospector.db')
 CONFIG = os.path.join(PASTA, 'prospector-config.json')
@@ -42,7 +45,14 @@ def conexao():
 def importar_snapshot():
     """Primeira execução sem banco: importa os leads embutidos no dashboard.html."""
     try:
-        html = open(os.path.join(PASTA, 'dashboard.html'), encoding='utf-8').read()
+        dash_path = os.path.join(PASTA, 'dashboard.html')
+        if not os.path.exists(dash_path):
+            tmpl_path = os.path.join(PASTA, 'dashboard-template.html')
+            if os.path.exists(tmpl_path):
+                t_content = open(tmpl_path, encoding='utf-8').read().replace('__DADOS__', '{"atualizado": "", "leads": []}')
+                open(dash_path, 'w', encoding='utf-8').write(t_content)
+        if not os.path.exists(dash_path): return
+        html = open(dash_path, encoding='utf-8').read()
         ini = html.index('<script id="dados" type="application/json">') + len('<script id="dados" type="application/json">')
         fim = html.index('</script>', ini)
         dados = json.loads(html[ini:fim])
